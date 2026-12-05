@@ -205,7 +205,38 @@ body { background: var(--content-bg); }
 			.center {
 				text-align: center;
 			}
-		</style>
+			/* ===== Fix: sidebar nav visibility in both themes ===== */
+html body #header #nav ul li a {
+	color: var(--text) !important;
+	background: transparent !important;
+	border-color: var(--border) !important;
+	opacity: 1 !important;
+}
+html body #header #nav ul li a:hover {
+	color: var(--accent) !important;
+	background: var(--accent-soft) !important;
+}
+html body #header #nav ul li a.active {
+	color: var(--accent) !important;
+	background: var(--accent-soft) !important;
+	border-color: var(--accent) !important;
+	font-weight: 600;
+}
+html body #header #nav ul li {
+	border-color: var(--border) !important;
+}
+
+/* ===== Make the theme button clearly visible in light mode ===== */
+#themeToggle {
+	color: var(--accent);
+	border: 2px solid var(--accent);
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+		/* ===== Section headings (Profile, Experience...) ===== */
+		html body header.major h2 {
+			color: var(--heading) !important;
+		}
+	</style>
 		<script>
 	try {
 		var t = localStorage.getItem('theme');
