@@ -12,20 +12,88 @@
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
 		<style>
+			/* ===== Palette: Light & Minimal (white + one blue) ===== */
 			:root {
-				--primary: #4acaa8;
-				--accent: #2b9578;
+				--sidebar-bg: #FFFFFF;
+				--border: #E5E7EB;
+				--content-bg: #F9FAFB;
+				--heading: #0B1220;
+				--text: #4B5563;
+				--accent: #2563EB;
+				--accent-hover: #1D4ED8;
+				--accent-soft: rgba(37, 99, 235, 0.08);
+				--primary: #2563EB;
 			}
+
+			/* ----- Base ----- */
+			body, input, select, textarea { color: var(--text); }
+			#wrapper { background: var(--content-bg); }
+			#main > section,
+			#main > section > .container { background: transparent; }
+			h1, h2, h3, h4, h5, h6,
+			h1 a, h2 a, h3 a, h4 a, h5 a, h6 a { color: var(--heading); }
+			strong, b { color: var(--heading); }
+			#main a { color: var(--accent); }
+			#main a:hover { color: var(--accent-hover); }
+			#main ul li::marker { color: var(--accent); }
+			header.major h2 i { color: var(--accent); }
+			#main > section { border-color: var(--border); }
+
+			/* ----- Sidebar ----- */
+			#header {
+				background: var(--sidebar-bg) !important;
+				color: var(--text);
+				border-right: 1px solid var(--border);
+			}
+			#header h1, #header h1 a, #logo, #logo a { color: var(--heading) !important; }
+			#header .contact-details { color: var(--text) !important; }
+			#header .contact-details a { color: var(--accent) !important; border-bottom: none; }
+			#header .contact-details a:hover { color: var(--accent-hover) !important; }
+			#header .contact-details i { color: var(--accent); }
+			#header .image.avatar img { border: 3px solid var(--border); }
+			#nav ul li a { color: var(--text) !important; border-color: transparent; }
+			#nav ul li a:hover {
+				color: var(--accent) !important;
+				background: var(--accent-soft) !important;
+			}
+			#nav ul li a.active {
+				color: var(--accent) !important;
+				background: var(--accent-soft) !important;
+				font-weight: 600;
+			}
+			#nav ul li a.active:before,
+			#nav ul li a.active:after {
+				border-color: var(--accent) !important;
+				color: var(--accent) !important;
+			}
+			#header > footer .icons li a,
+			#header .icons li a { color: var(--text) !important; border-color: transparent; }
+			#header > footer .icons li a:hover,
+			#header .icons li a:hover { color: var(--accent) !important; }
+
+			/* ----- Footer ----- */
+			#footer {
+				background: var(--content-bg);
+				color: var(--text);
+				border-top: 1px solid var(--border);
+			}
+			#footer .copyright li,
+			#footer .copyright a { color: var(--text); }
+			#footer .copyright a:hover { color: var(--accent); }
+
+			/* ----- Dark mode ----- */
 			[data-theme="dark"] body {
 				background-color: #1e1e1e;
 				color: #f4f4f4;
 			}
+
+			/* ----- Top bar (unused in markup) ----- */
 			.topbar-actions {
 				display: flex;
 				justify-content: center;
 				align-items: center;
 				gap: 2.5rem;
-				background: #4acaa8;
+				background: var(--accent);
 				padding: 1.2rem 0 1.2rem 0;
 				margin-bottom: 0;
 			}
@@ -47,13 +115,18 @@
 				font-size: 1.3em;
 				margin-right: 0.5em;
 			}
+
+			/* ----- Recommendation cards ----- */
 			.bubble-card {
-  				background: #4acaa8;
-  				color: white;
-  				border-radius: 15px;
-  				padding: 1.5rem;
-  				box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+				background: #FFFFFF;
+				color: var(--text);
+				border: 1px solid var(--border);
+				border-left: 4px solid var(--accent);
+				border-radius: 12px;
+				padding: 1.5rem;
+				box-shadow: 0 2px 8px rgba(11, 18, 32, 0.05);
 			}
+			.bubble-card strong { color: var(--heading); }
 			.carousel-wrapper {
 				position: relative;
 				overflow: hidden;
@@ -71,7 +144,7 @@
 				position: absolute;
 				top: 50%;
 				transform: translateY(-50%);
-				background: rgba(0, 0, 0, 0.5);
+				background: var(--accent);
 				color: white;
 				border: none;
 				padding: 0.5rem;
@@ -79,6 +152,7 @@
 				border-radius: 50%;
 				z-index: 1;
 			}
+			.carousel-btn:hover { background: var(--accent-hover); }
 			.carousel-btn.left { left: 10px; }
 			.carousel-btn.right { right: 10px; }
 			.carousel-dots {
@@ -91,11 +165,9 @@
 				margin: 0 5px;
 				border-radius: 50%;
 				border: none;
-				background: #ccc;
+				background: var(--border);
 			}
-			.carousel-dots .active {
-				background: #3498db;
-			}
+			.carousel-dots .active { background: var(--accent); }
 			.center {
 				text-align: center;
 			}
@@ -108,18 +180,18 @@
 			<header class="center">
 				<span class="image avatar"><img src="profile.jpeg" alt="Vabhave Raj Vyas" /></span>
 				<h1 id="logo"><a href="#">Vabhave Raj Vyas</a></h1>
-				<div class="contact-details center" style="color:white;">
+				<div class="contact-details center">
   				<div style="margin-bottom:0.4em;">
     				<i class="fas fa-map-marker-alt"></i>
     				<span style="margin-left:0.5em;">Dubai, U.A.E.</span>
  				</div>
   				<div style="margin-bottom:0.4em;">
    		 		<i class="fas fa-phone"></i>
-    				<a href="tel:+971501438656" style="color:white; margin-left:0.5em; text-decoration:underline;">+971 50 143 8656</a>
+    				<a href="tel:+971501438656" style="margin-left:0.5em;">+971 50 143 8656</a>
   				</div>
   				<div>
     				<i class="fas fa-envelope"></i>
-    				<a href="mailto:vaibhavrajvyas@outlook.com" style="color:white; margin-left:0.5em; text-decoration:underline;">vaibhavrajvyas@outlook.com</a>
+    				<a href="mailto:vaibhavrajvyas@outlook.com" style="margin-left:0.5em;">vaibhavrajvyas@outlook.com</a>
   				</div>
 				</div>
 			</header>
@@ -140,7 +212,6 @@
 				</ul>
 			</footer>
 		</section>
-
 		<!-- Wrapper -->
 		<div id="wrapper">
 
