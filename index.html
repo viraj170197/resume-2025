@@ -12,18 +12,17 @@
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
 		<style>
-			/* ===== Palette: Light & Minimal (white + one blue) ===== */
+			
 			:root {
-				--sidebar-bg: #FFFFFF;
-				--border: #E5E7EB;
-				--content-bg: #F9FAFB;
-				--heading: #0B1220;
-				--text: #4B5563;
-				--accent: #2563EB;
-				--accent-hover: #1D4ED8;
-				--accent-soft: rgba(37, 99, 235, 0.08);
-				--primary: #2563EB;
-			}
+	--accent: #2563EB;
+	--primary: #2563EB;
+}
+#header { background: #FFFFFF !important; border-right: 1px solid #E5E7EB; }
+#header h1 a, #logo a { color: #0B1220 !important; }
+#header .contact-details, #header .contact-details a { color: #4B5563 !important; }
+#nav ul li a { color: #4B5563 !important; }
+#nav ul li a.active { color: #2563EB !important; }
+#header .icons li a { color: #4B5563 !important; }
 
 			/* ----- Base ----- */
 			body, input, select, textarea { color: var(--text); }
